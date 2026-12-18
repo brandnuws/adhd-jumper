@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "adhd-jumper",
+  "name": "ADHD-jumper",
+  "version": "0.2.0",
+  "description": "Tell your agent where your mind just jumped: it finds the matching Orca tab by title and conversation, switches to it and flashes the pane. Cmd+Option+J (Ctrl+Alt+J) jumps back.",
+  "author": {
+    "name": "brandnuws"
+  },
+  "repository": "https://github.com/brandnuws/adhd-jumper",
+  "homepage": "https://github.com/brandnuws/adhd-jumper",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "commands": [
+      {
+        "id": "jumper.toggle",
+        "title": "ADHD-jumper: 출발 탭 ↔ 마지막 점프"
+      },
+      {
+        "id": "jumper.home",
+        "title": "ADHD-jumper: 출발 탭으로"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "jumper.toggle",
+        "key": "Mod+Alt+J"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "home",
+        "text": "⌂ 출발 탭 없음",
+        "icon": "rocket",
+        "tooltip": "ADHD-jumper",
+        "command": "jumper.home",
+        "alignment": "left"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "adhd_jumper",
+        "command": "node",
+        "args": [
+          "--input-type=module",
+          "-e",
+          "const fs=await import('node:fs');const os=await import('node:os');const path=await import('node:path');const url=await import('node:url');const entry=path.join(os.homedir(),'.adhd-jumper','mcp.mjs');if(!fs.existsSync(entry)){console.error('ADHD-jumper: '+entry+' is missing. Enable the plugin in Orca, then restart this agent.');process.exit(1)}await import(url.pathToFileURL(entry).href)"
+        ]
+      }
+    ]
+  }
+}

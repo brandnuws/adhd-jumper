@@ -82,7 +82,7 @@ async function handle(message) {
                 result: {
                     protocolVersion: str(params?.protocolVersion) ?? DEFAULT_PROTOCOL,
                     capabilities: { tools: {} },
-                    serverInfo: { name: 'adhd-jumper', version: '0.2.0' },
+                    serverInfo: { name: 'adhd-jumper', version: '0.2.1' },
                     instructions: INSTRUCTIONS,
                 },
             });

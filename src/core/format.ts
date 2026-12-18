@@ -13,13 +13,16 @@ function numbered(candidates: Candidate[], start: number): string[] {
   return candidates.map((c, i) => `${start + i}) ${describe(c.tab)} [${c.tab.handle}]`)
 }
 
-export function formatJump(query: string, outcome: JumpOutcome): string {
+const AGENT_PICK_HINT = '번호로 골라 주세요 (jump_to 에 번호나 [핸들]).'
+export const CLI_PICK_HINT = 'j 1처럼 번호로 골라 주세요.'
+
+export function formatJump(query: string, outcome: JumpOutcome, pickHint = AGENT_PICK_HINT): string {
   if (outcome.kind === 'none') {
     return `"${query}"와 맞는 탭이 없어요. 다른 낱말이나 영어/한국어 표기를 같이 넣어 보세요.`
   }
   if (outcome.kind === 'ask') {
     return [
-      '후보가 비슷해서 점프하지 않았어요. 번호로 골라 주세요 (jump_to 에 번호나 [핸들]).',
+      `후보가 비슷해서 점프하지 않았어요. ${pickHint}`,
       ...numbered(outcome.options, 1),
     ].join('\n')
   }

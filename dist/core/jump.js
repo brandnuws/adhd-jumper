@@ -21,10 +21,10 @@ function rememberHome(tabs, caller) {
     updateState((s) => ({ ...s, home }));
     return home;
 }
-async function go(tab) {
+async function go(tab, options = []) {
     await switchTo(tab);
     const last = toPlace(tab);
-    updateState((s) => ({ ...s, last, lastSent: 'jump', options: [] }));
+    updateState((s) => ({ ...s, last, lastSent: 'jump', options }));
     return last;
 }
 export async function jump(query, caller) {
@@ -34,13 +34,13 @@ export async function jump(query, caller) {
     if (!top)
         return { kind: 'none' };
     const candidates = [top, ...rest];
+    const options = candidates.slice(0, OPTION_LIMIT);
     if (!isConfident(candidates)) {
-        const options = candidates.slice(0, OPTION_LIMIT);
         updateState((s) => ({ ...s, options: options.map((c) => toPlace(c.tab)) }));
         return { kind: 'ask', options };
     }
-    await go(top.tab);
-    return { kind: 'jumped', target: top, others: rest.slice(0, OPTION_LIMIT - 1) };
+    await go(top.tab, options.map((c) => toPlace(c.tab)));
+    return { kind: 'jumped', target: top, others: options.slice(1) };
 }
 export async function jumpTo(target, caller) {
     const tabs = await listTabs();

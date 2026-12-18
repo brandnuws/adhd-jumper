@@ -26,10 +26,10 @@ function rememberHome(tabs: Tab[], caller: string | null): Place | null {
   return home
 }
 
-async function go(tab: Tab, options: Place[] = []): Promise<Place> {
+async function go(tab: Tab): Promise<Place> {
   await switchTo(tab)
   const last = toPlace(tab)
-  updateState((s) => ({ ...s, last, lastSent: 'jump', options }))
+  updateState((s) => ({ ...s, last, lastSent: 'jump' }))
   return last
 }
 
@@ -37,14 +37,15 @@ export async function jump(query: string, caller: string | null): Promise<JumpOu
   const [tabs, hits] = await Promise.all([listTabs(), searchSessions(query)])
   rememberHome(tabs, caller)
   const [top, ...rest] = rank(tabs, query, hits, caller, Date.now())
-  if (!top) return { kind: 'none' }
+  if (!top) {
+    updateState((s) => ({ ...s, options: [] }))
+    return { kind: 'none' }
+  }
   const candidates = [top, ...rest]
   const options = candidates.slice(0, OPTION_LIMIT)
-  if (!isConfident(candidates)) {
-    updateState((s) => ({ ...s, options: options.map((c) => toPlace(c.tab)) }))
-    return { kind: 'ask', options }
-  }
-  await go(top.tab, options.map((c) => toPlace(c.tab)))
+  updateState((s) => ({ ...s, options: options.map((c) => toPlace(c.tab)) }))
+  if (!isConfident(candidates)) return { kind: 'ask', options }
+  await go(top.tab)
   return { kind: 'jumped', target: top, others: options.slice(1) }
 }
 

@@ -95,7 +95,7 @@ async function handle(message: JsonObject): Promise<void> {
         result: {
           protocolVersion: str(params?.protocolVersion) ?? DEFAULT_PROTOCOL,
           capabilities: { tools: {} },
-          serverInfo: { name: 'adhd-jumper', version: '0.2.2' },
+          serverInfo: { name: 'adhd-jumper', version: '0.2.3' },
           instructions: INSTRUCTIONS,
         },
       })

@@ -4,7 +4,7 @@
   "execution": "trusted-worker",
   "id": "adhd-jumper",
   "name": "ADHD-jumper",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Tell your agent where your mind just jumped: it finds the matching Orca tab by title and conversation, switches to it and flashes the pane. Cmd+Option+J (Ctrl+Alt+J) jumps back.",
   "author": {
     "name": "brandnuws"
